@@ -18,3 +18,18 @@ body{background:#090b0e}.topbar{background:#090b0e;border-color:#202328}.brand-m
 .route-overview,.control-panel,.panel{background:#121519;border-color:#292e34}.btn-secondary{background:#241812;color:#ff8b5d;border-color:#62351f}.btn-start{background:#ff642d;color:#fff}.live-chip{color:#ff8a53;border-color:#65351f;background:#261710}
 @media(max-width:720px){main{padding:0 0 30px}.topbar{height:58px;padding:0 14px}.hero{display:none}.map-explorer{margin:0;height:calc(100svh - 58px);min-height:680px}.map-top-overlay{top:12px;left:12px;right:12px}.map-search{height:62px}.map-bottom-overlay{max-height:39%;padding-left:12px;padding-right:12px}.route-suggestions{grid-template-columns:1fr;gap:6px}.route-option{padding:8px 10px}.route-option-info b{font-size:11px}.route-option-info small{font-size:9px}.map-floating{right:12px;top:42%}.map-fab{width:44px;height:44px}.map-credits{bottom:41%}.map-note{padding:0 12px}.route-overview,.control-panel,.details-grid,.results-panel,.history-panel,footer{margin-left:12px;margin-right:12px}.route-overview{margin-top:12px}.details-grid{display:grid}}
 .shoe-icon svg{width:28px;height:28px;fill:none;stroke:#ff7445;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---- Tarjetas de circuitos (carrusel) ---- */
+.custom-km{display:flex;align-items:center;gap:4px;padding:6px 14px}.custom-km input{width:46px;background:transparent;border:0;outline:0;color:inherit;font:600 11px 'DM Sans';padding:4px 0;-moz-appearance:textfield}.custom-km input::-webkit-outer-spin-button,.custom-km input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}.custom-km input::placeholder{color:#8d939a}
+.route-suggestions{display:flex;grid-template-columns:none;overflow-x:auto;gap:12px;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}.route-suggestions::-webkit-scrollbar{display:none}
+.suggest-empty{flex:1 0 100%}
+.route-card{flex:0 0 72%;max-width:260px;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px;text-align:left;background:transparent;border:0;color:#fff;padding:0}
+.route-thumb{position:relative;height:108px;border-radius:14px;overflow:hidden;background:#1b2229 radial-gradient(circle at 30% 20%,#26303a,#161b21);border:2px solid transparent}
+.route-card.selected .route-thumb{border-color:#ff642d}.route-thumb svg{width:100%;height:100%;display:block}
+.loop-badge{position:absolute;top:8px;left:8px;background:#000a;color:#fff;font:700 9px 'DM Sans';padding:4px 8px;border-radius:12px;letter-spacing:.4px}
+.route-card-title{font:700 14px 'Space Grotesk';white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:capitalize}
+.route-card-meta{display:flex;gap:6px;font-size:11px;color:#c9cdd2}.route-card-foot{display:flex;align-items:center;gap:8px}.route-card-foot small{font-size:10px;color:#aeb3b9}
+.diff-badge{font:800 10px 'DM Sans';padding:3px 9px;border-radius:6px;border:1px solid}
+.diff-easy{color:#8ee06a;background:#1c3314;border-color:#3d7a26}.diff-mod{color:#ffd24d;background:#352b0e;border-color:#7a661f}.diff-hard{color:#ff9b4d;background:#3a2210;border-color:#8a4f1c}.diff-xhard{color:#ff5d5d;background:#3a1414;border-color:#8a2b2b}.diff-none{color:#aeb3b9;background:#22262b;border-color:#3a3f46}
+.map-bottom-overlay{max-height:48%}.map-credits{bottom:49%}
+@media(max-width:720px){.map-bottom-overlay{max-height:48%}.map-credits{bottom:49%}.map-floating{top:26%}.route-card{flex-basis:70%}}
