@@ -1,33 +1,36 @@
-# RUNTRACK — versión manual
+# RUNTRACK 2.1
 
-PWA para diseñar una ruta en un mapa real y registrar una actividad mediante cronómetro manual. No usa GPS continuo ni rastrea al corredor durante la actividad.
+PWA de planificación de recorridos y registro manual de actividad.
 
-## Funciones
-- Consulta única de ubicación al abrir para centrar el mapa (opcional; no es seguimiento).
-- Selección de salida y destino sobre mapa OpenStreetMap.
-- Cálculo de ruta sugerida con perfil trekking mediante BRouter.
-- Capas de mapa de calles y topográfico.
-- Distancia de ruta, perfil de elevación, ascenso, descenso, altitud y pendiente estimada mediante Open-Meteo Elevation.
-- Cronómetro: iniciar y finalizar manualmente.
-- Velocidad media y ritmo calculados con distancia de ruta y tiempo registrado.
-- Frecuencia cardíaca, tipo de actividad, esfuerzo y notas introducidos manualmente.
-- Ficha final e historial local.
+## Cambios de la versión 2.1
+- Explorador de mapa inmersivo, oscuro y adaptado a móvil.
+- Cartografía base Esri World Dark Gray Canvas con etiquetas; fuentes cartográficas de Esri y OpenStreetMap.
+- Trazados en naranja, marcadores SVG originales y controles flotantes.
+- Generación de hasta tres circuitos desde el punto de salida, con distancias objetivo de 3, 5, 8 o 12 km.
+- Los circuitos se calculan mediante BRouter y caminos disponibles en OpenStreetMap; se selecciona uno y se analiza su elevación con Open-Meteo.
+- Se mantiene el cronómetro manual. No hay seguimiento GPS durante la actividad.
+
+## Cómo funciona
+1. Abre la PWA con conexión y permite una consulta puntual de ubicación para centrar el mapa, o marca la salida manualmente.
+2. Selecciona distancia objetivo y pulsa **Generar**.
+3. Elige uno de los circuitos propuestos. Revisa el trazado y el terreno antes de salir.
+4. Pulsa **Iniciar recorrido** y **Finalizar recorrido** para medir el tiempo.
+5. RUNTRACK calcula ritmo y velocidad usando la distancia de la ruta seleccionada y el tiempo medido.
+
+## Servicios y límites
+- Mapa: Esri World Dark Gray Canvas. Requiere conexión a Internet y respeta la atribución visible.
+- Red vial y ruteo: BRouter sobre datos de OpenStreetMap. Los tres circuitos son propuestas algorítmicas; no usan el historial de popularidad de Strava ni datos de actividad comunitaria.
+- Elevación: Open-Meteo Elevation; los valores y pendientes son estimaciones.
+- La distancia se calcula sobre la ruta propuesta, no sobre el trayecto real. Si te desvías, velocidad y ritmo no reflejarán la distancia recorrida realmente.
+- BRouter puede fallar o no encontrar caminos adecuados en algunas zonas. Comprueba seguridad, accesos y superficie antes de usar una ruta.
+- Frecuencia cardíaca manual; no hay integración con reloj o banda.
+- Historial almacenado localmente en el dispositivo.
 
 ## Ejecutar
-La geolocalización inicial requiere HTTPS o localhost. En local:
+Sirve esta carpeta desde HTTPS o localhost. Por ejemplo:
+
 ```bash
 python -m http.server 8080
 ```
-Abrir `http://localhost:8080`.
 
-## Publicar como PWA
-Subir todos los archivos a GitHub Pages, Netlify o Cloudflare Pages con HTTPS. En iPhone, abrir en Safari y usar Compartir → Añadir a pantalla de inicio.
-
-## Límites importantes
-- El GPS se consulta una sola vez al abrir para centrar el mapa. No hay `watchPosition`, trazado GPS ni localización durante la carrera.
-- El tiempo es real entre pulsar iniciar y finalizar. Distancia y velocidad son estimaciones basadas en la ruta planificada; si te desvías de ella, la distancia real será distinta.
-- La frecuencia cardíaca es manual y no se conecta a Apple Watch.
-- El desnivel se estima con elevaciones de Open-Meteo y depende de la resolución/disponibilidad del modelo de terreno. La pendiente máxima es una estimación entre muestras, no medición topográfica certificada.
-- BRouter, OpenStreetMap y Open-Meteo son servicios externos y requieren internet; están sujetos a disponibilidad y límites.
-- Revisa la ruta y su seguridad antes de recorrerla; el perfil trekking puede incluir vías no aptas para correr.
-- Las fichas se guardan localmente en el navegador, sin sincronización en nube.
+Abre `http://localhost:8080`.
