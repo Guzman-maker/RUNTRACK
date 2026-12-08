@@ -1,0 +1,12 @@
+{
+  "name": "RUNTRACK — Running GPS",
+  "short_name": "RUNTRACK",
+  "description": "Seguimiento GPS y estadísticas de carrera.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#080d0c",
+  "theme_color": "#0b1110",
+  "orientation": "portrait",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
